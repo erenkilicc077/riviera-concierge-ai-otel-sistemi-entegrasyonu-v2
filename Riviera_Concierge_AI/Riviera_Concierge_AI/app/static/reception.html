@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Riviera · Resepsiyon merkezi</title>
+  <link rel="stylesheet" href="/reception/style.css">
+  <script type="module" src="/reception/app.js"></script>
+</head>
+<body>
+  <section id="login-view" class="login-view" aria-labelledby="login-title">
+    <div class="login-story">
+      <div class="brand"><span class="brand-mark">R</span><span>riviera<span class="brand-dot">.</span></span></div>
+      <span class="eyebrow light">MİSAFİRDEN RESEPSİYONA</span>
+      <h1>İyi bir karşılama,<br>net bir kararla başlar.</h1>
+      <p>Asistan bilgileri toplar.<br>Siz talebi inceler, karar verirsiniz.</p>
+      <div class="story-line"><span>01 · Talep</span><span>02 · İnceleme</span><span>03 · Karar</span></div>
+      <p class="story-foot">Yerel portföy demosu · Kurmaca otel ve fiyatlar</p>
+    </div>
+    <div class="login-form-wrap">
+      <div class="login-card">
+        <span class="eyebrow">PERSONEL GİRİŞİ</span>
+        <h2 id="login-title">Resepsiyona hoş geldiniz.</h2>
+        <p>Başlatma dosyasıyla açılan panel otomatik giriş yapar. Elle giriş için yerel personel anahtarınızı kullanın.</p>
+        <form id="login-form">
+          <label for="access-key">Personel erişim anahtarı</label>
+          <input id="access-key" name="access-key" type="password" autocomplete="off" spellcheck="false" required placeholder="Yerel erişim anahtarınız">
+          <button class="button primary full" id="login-button" type="submit">Panele giriş yap <span aria-hidden="true">↗</span></button>
+        </form>
+        <p id="login-error" class="error-text" role="alert" hidden></p>
+        <div class="login-note">Anahtar yalnızca bu sekmenin belleğinde tutulur. Sayfayı yenilediğinizde yeniden giriş gerekir.</div>
+        <p class="small muted">Bu ortam gerçek rezervasyon oluşturmaz, ödeme almaz ve oda ayırmaz.</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="app-view" class="app-shell" hidden>
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">R</span><span>riviera<span class="brand-dot">.</span></span></div>
+      <div class="property-label">RIVIERA DEMO HOTEL<span>Antalya · Personel çalışma alanı</span></div>
+      <div class="nav-caption">ÇALIŞMA ALANI</div>
+      <div class="nav-item active"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>Talep merkezi<span class="nav-indicator"></span></div>
+      <div class="sidebar-process">
+        <div class="nav-caption">İŞ AKIŞI</div>
+        <p><span>1</span>Asistan talebi hazırlar</p>
+        <p><span>2</span>Resepsiyon inceler</p>
+        <p><span>3</span>Karar kayda geçer</p>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="demo-card"><span class="demo-dot"></span>Yerel demo ortamı<p>Kararlar inceleme sonucudur.<br>Gerçek otel rezervasyonu sayılmaz.</p></div>
+        <div class="person"><span class="avatar">R</span><div>Yerel resepsiyon<span>Personel yetkisi</span></div><button id="logout-button" class="icon-button" title="Çıkış yap" aria-label="Çıkış yap">↪</button></div>
+      </div>
+    </aside>
+    <main class="workspace">
+      <header class="page-header">
+        <div><div class="eyebrow">OPERASYON / TALEPLER</div><h1>Resepsiyon merkezi<span class="title-dot">.</span></h1><p>Misafir taleplerini inceleyin. Kararların izini tek yerde görün.</p></div>
+        <div class="header-actions"><span id="today-label" class="date-label"></span><button id="demo-button" class="button secondary"><span aria-hidden="true">＋</span>Örnek talep ekle</button></div>
+      </header>
+      <div class="scope-banner"><span class="scope-icon" aria-hidden="true">i</span><span><strong>İnceleme onayı, rezervasyon onayı değildir.</strong> Bu demo oda ayırmaz, ödeme almaz ve dışarıya bildirim göndermez.</span><span class="demo-tag">DEMO</span></div>
+      <div id="global-alert" class="global-alert" role="alert" hidden></div>
+      <section class="stats-grid" aria-label="Talep özeti">
+        <button class="stat-card selected" data-status="pending_review_demo"><span class="stat-label"><span class="stat-dot amber"></span>İnceleme bekleyen</span><strong id="count-pending">0</strong><span class="stat-foot">Kararınızı bekliyor <span aria-hidden="true">↗</span></span></button>
+        <button class="stat-card" data-status="approved_demo"><span class="stat-label"><span class="stat-dot teal"></span>Onaylanan</span><strong id="count-approved">0</strong><span class="stat-foot">Demo incelemesi tamamlandı <span aria-hidden="true">↗</span></span></button>
+        <button class="stat-card" data-status="rejected_demo"><span class="stat-label"><span class="stat-dot rose"></span>Reddedilen</span><strong id="count-rejected">0</strong><span class="stat-foot">Gerekçesi kaydedildi <span aria-hidden="true">↗</span></span></button>
+        <button class="stat-card" data-status="all"><span class="stat-label"><span class="stat-dot slate"></span>Tüm talepler</span><strong id="count-all">0</strong><span class="stat-foot">Kalıcı talep arşivi <span aria-hidden="true">↗</span></span></button>
+      </section>
+      <div class="content-grid">
+        <section class="queue card" aria-labelledby="queue-title">
+          <div class="section-header"><div><div class="eyebrow">MİSAFİR TALEPLERİ</div><h2 id="queue-title">Talep kutusu</h2></div><button id="refresh-button" class="button subtle" title="Listeyi yenile">↻ Yenile</button></div>
+          <div class="queue-tools">
+            <div class="tabs" role="group" aria-label="Duruma göre filtrele">
+              <button data-status="pending_review_demo" class="tab active">Bekleyen</button>
+              <button data-status="approved_demo" class="tab">Onaylanan</button>
+              <button data-status="rejected_demo" class="tab">Reddedilen</button>
+              <button data-status="all" class="tab">Tümü</button>
+            </div>
+            <label class="search-label"><span aria-hidden="true">⌕</span><input id="search-input" type="search" aria-label="Bu sayfadaki taleplerde ara" placeholder="Bu sayfada ara…"></label>
+          </div>
+          <div class="table-wrap">
+            <table><thead><tr><th scope="col">MİSAFİR / TALEP</th><th scope="col">KONAKLAMA</th><th scope="col">TOPLAM</th><th scope="col">DURUM</th><th scope="col" aria-label="İncele"></th></tr></thead><tbody id="request-rows"></tbody></table>
+          </div>
+          <div id="empty-state" class="empty-state" hidden><div class="empty-symbol">⌁</div><h3>Burada henüz talep yok.</h3><p>Asistanın oluşturduğu talepler bu kutuya gelir.<br>Akışı denemek için örnek bir talep ekleyebilirsiniz.</p></div>
+          <footer class="queue-footer"><span id="page-label">0 talep</span><div class="pagination"><button id="previous-button" class="page-button" aria-label="Önceki sayfa">←</button><button id="next-button" class="page-button" aria-label="Sonraki sayfa">→</button></div></footer>
+        </section>
+        <aside class="detail card" aria-labelledby="detail-title">
+          <div class="section-header"><div><div class="eyebrow">İNCELEME ALANI</div><h2 id="detail-title">Talep ayrıntıları</h2></div><span class="detail-icon" aria-hidden="true">↗</span></div>
+          <div id="detail-empty" class="detail-empty"><div class="selection-art" aria-hidden="true"><span></span><span></span><span></span></div><h3>Bir talep seçin.</h3><p>Konaklama bilgileri, karar seçenekleri ve işlem geçmişi burada görünür.</p></div>
+          <div id="detail-content" hidden>
+            <div class="detail-heading"><div><span class="field-label">MİSAFİR TAKMA ADI</span><h3 id="detail-alias"></h3></div><span id="detail-status" class="badge"></span></div>
+            <button id="copy-id-button" class="id-button" title="Tam talep numarasını kopyala"><span id="detail-id"></span><span aria-hidden="true">⧉</span></button>
+            <div class="stay-card"><div class="stay-room"><span id="detail-room"></span><span id="detail-nights" class="small"></span></div><div class="stay-dates"><div><span class="field-label">GİRİŞ</span><strong id="detail-checkin"></strong></div><span class="date-connector" aria-hidden="true">→</span><div><span class="field-label">ÇIKIŞ</span><strong id="detail-checkout"></strong></div></div><div class="stay-bottom"><span id="detail-guests"></span><span>1 oda · TRY</span></div></div>
+            <div class="price-line"><div><span class="field-label">TEKLİF TOPLAMI</span><span class="small muted">Sunucu tarafından hesaplandı</span></div><strong id="detail-price"></strong></div>
+            <p id="quote-note" class="quote-note"></p>
+            <div id="decision-form" class="decision-form">
+              <label for="decision-reason">Karar notu <span class="muted">(yalnızca personel)</span></label>
+              <textarea id="decision-reason" maxlength="500" rows="3" placeholder="İnceleme kararınızı kısaca açıklayın."></textarea>
+              <div class="decision-actions"><button id="reject-button" class="button danger">Reddet</button><button id="approve-button" class="button primary">Demo talebini onayla</button></div>
+              <p class="small muted">Karar, görüntülediğiniz talep sürümüne uygulanır.</p>
+            </div>
+            <div id="decision-result" class="decision-result" hidden></div>
+            <section class="history-section" aria-labelledby="history-title"><div class="history-heading"><h3 id="history-title">İşlem geçmişi</h3><span id="event-count" class="small muted"></span></div><ol id="history-list" class="timeline"></ol></section>
+          </div>
+        </aside>
+      </div>
+      <footer class="page-footer"><span>Riviera Concierge · Yerel portföy prototipi</span><span id="sync-status" role="status">Bağlanıyor…</span></footer>
+    </main>
+  </div>
+
+  <dialog id="decision-dialog" aria-labelledby="confirm-title">
+    <div class="dialog-body"><span class="eyebrow">KARARI DOĞRULAYIN</span><h2 id="confirm-title">Demo talebini onayla</h2><p id="confirm-summary"></p><div id="confirm-note" class="confirm-note"></div><p class="small muted">Bu işlem gerçek rezervasyon veya oda ayırma işlemi yapmaz. Kaydedilen karar bu panelde değiştirilemez.</p><p id="dialog-error" class="error-text" role="alert" hidden></p><div class="dialog-actions"><button id="cancel-decision" class="button secondary">Vazgeç</button><button id="confirm-decision" class="button primary">Kararı kaydet</button></div></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

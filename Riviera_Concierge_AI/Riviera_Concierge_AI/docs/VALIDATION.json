@@ -1,0 +1,55 @@
+{
+  "validated_at_utc": "2026-10-25T19:35:25.127351+00:00",
+  "python_version": "3.12.14",
+  "python_checks": {
+    "run": 84,
+    "passed": 84,
+    "failures": 0,
+    "errors": 0
+  },
+  "live_local_http_smoke": {
+    "ok": true,
+    "checks": [
+      "health",
+      "availability",
+      "price",
+      "save",
+      "idempotent_retry",
+      "status"
+    ]
+  },
+  "javascript_expression_check": {
+    "ok": true,
+    "expressions_exercised": 5,
+    "live_n8n_test": false
+  },
+  "reception_browser_checks": {
+    "ok": true,
+    "validated_at_utc": "2026-10-25T19:34:18.173Z",
+    "browser": "Chromium 153.0.8010.0",
+    "desktop_viewport": "1536x1100",
+    "mobile_viewport": "390x844",
+    "checks": [
+      "fragment_login_and_no_persistent_token_storage",
+      "queue_counts_and_initial_filter",
+      "approval_confirmation_and_recorded_history",
+      "guest_status_updates_without_exposing_staff_note",
+      "filter_after_decision",
+      "rejection_confirmation_and_guest_status",
+      "synthetic_example_button",
+      "untrusted_alias_rendered_as_text",
+      "logout_clears_details_and_wrong_key_is_rejected",
+      "mobile_layout_without_page_overflow",
+      "reload_requires_new_login",
+      "no_browser_runtime_or_csp_errors"
+    ],
+    "live_n8n_test": false,
+    "live_nvidia_inference": false,
+    "data": "Temporary synthetic records only."
+  },
+  "docker_build_executed": false,
+  "windows_startup_executed": false,
+  "live_n8n_import_executed": false,
+  "live_nvidia_inference_executed": false,
+  "manual_agent_acceptance": "Not run on the complete workflow; use docs/EVALUATION.md on your machine."
+}

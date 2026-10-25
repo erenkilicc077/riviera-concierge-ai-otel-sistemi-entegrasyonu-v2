@@ -1,0 +1,17 @@
+# Optional, isolated n8n for a new installation. Existing users use START_DEMO.cmd.
+services:
+  n8n:
+    image: n8nio/n8n:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5679:5678"
+    environment:
+      GENERIC_TIMEZONE: Europe/Istanbul
+      TZ: Europe/Istanbul
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+    volumes:
+      - fresh_n8n_data:/home/node/.n8n
+    networks:
+      - riviera
+volumes:
+  fresh_n8n_data:

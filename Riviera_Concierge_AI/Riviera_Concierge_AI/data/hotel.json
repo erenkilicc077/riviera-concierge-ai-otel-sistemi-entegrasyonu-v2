@@ -1,0 +1,17 @@
+{
+  "hotel_name": "Riviera Demo Hotel",
+  "location": "Antalya, Türkiye",
+  "breakfast_hours": "07:00-10:00",
+  "check_in_time": "14:00",
+  "check_out_time": "12:00",
+  "wifi": "Ücretsiz",
+  "pets_allowed": false,
+  "airport_transfer_price": null,
+  "data_source": "Synthetic demo data; not a real hotel's offers",
+  "currency": "TRY",
+  "room_types": [
+    {"id": "standard", "name": "Standard", "capacity": 2, "inventory": 5, "nightly_rate_minor": 250000},
+    {"id": "family", "name": "Family", "capacity": 4, "inventory": 2, "nightly_rate_minor": 420000},
+    {"id": "suite", "name": "Suite", "capacity": 3, "inventory": 1, "nightly_rate_minor": 650000}
+  ]
+}

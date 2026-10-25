@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "validated_at_utc": "2026-10-25T19:34:18.173Z",
+  "browser": "Chromium 153.0.8010.0",
+  "desktop_viewport": "1536x1100",
+  "mobile_viewport": "390x844",
+  "checks": [
+    "fragment_login_and_no_persistent_token_storage",
+    "queue_counts_and_initial_filter",
+    "approval_confirmation_and_recorded_history",
+    "guest_status_updates_without_exposing_staff_note",
+    "filter_after_decision",
+    "rejection_confirmation_and_guest_status",
+    "synthetic_example_button",
+    "untrusted_alias_rendered_as_text",
+    "logout_clears_details_and_wrong_key_is_rejected",
+    "mobile_layout_without_page_overflow",
+    "reload_requires_new_login",
+    "no_browser_runtime_or_csp_errors"
+  ],
+  "live_n8n_test": false,
+  "live_nvidia_inference": false,
+  "data": "Temporary synthetic records only."
+}

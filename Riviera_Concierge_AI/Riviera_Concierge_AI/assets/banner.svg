@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">Riviera Concierge AI</title>
+  <desc id="desc">A hotel agent prototype using NVIDIA Nemotron, n8n, Python and SQLite.</desc>
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0a2330"/><stop offset="1" stop-color="#14514c"/></linearGradient></defs>
+  <rect width="1200" height="360" rx="20" fill="url(#bg)"/>
+  <circle cx="1100" cy="20" r="180" fill="#55b8a7" opacity="0.08"/>
+  <path d="M850 290 Q950 210 1060 270 T1250 270" fill="none" stroke="#72d8bb" stroke-width="2" opacity="0.25"/>
+  <text x="64" y="72" font-family="Arial, sans-serif" font-size="16" letter-spacing="4" fill="#9fe1ca">HOSPITALITY / AGENT ENGINEERING</text>
+  <text x="60" y="151" font-family="Arial, sans-serif" font-size="59" font-weight="700" fill="#f0f6f5">Riviera Concierge AI</text>
+  <text x="64" y="203" font-family="Arial, sans-serif" font-size="23" fill="#c0d8d5">Conversation meets tools, business rules and persistent records.</text>
+  <rect x="64" y="250" width="459" height="43" rx="8" fill="#f0f6f5" opacity="0.09"/>
+  <text x="82" y="278" font-family="Arial, sans-serif" font-size="18" fill="#e7f4ef">NVIDIA Nemotron · n8n · Python · SQLite</text>
+  <text x="64" y="333" font-family="Arial, sans-serif" font-size="13" fill="#9ebbb8">Independent portfolio prototype · Synthetic hotel data · Local demo inquiries</text>
+</svg>
