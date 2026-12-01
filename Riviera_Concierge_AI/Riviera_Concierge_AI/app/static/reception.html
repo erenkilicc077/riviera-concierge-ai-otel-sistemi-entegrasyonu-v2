@@ -4,11 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0a2f3a">
   <title>Riviera · Resepsiyon merkezi</title>
   <link rel="stylesheet" href="/reception/style.css">
   <script type="module" src="/reception/app.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
   <section id="login-view" class="login-view" aria-labelledby="login-title">
     <div class="login-story">
       <div class="brand"><span class="brand-mark">R</span><span>riviera<span class="brand-dot">.</span></span></div>
@@ -52,7 +54,7 @@
         <div class="person"><span class="avatar">R</span><div>Yerel resepsiyon<span>Personel yetkisi</span></div><button id="logout-button" class="icon-button" title="Çıkış yap" aria-label="Çıkış yap">↪</button></div>
       </div>
     </aside>
-    <main class="workspace">
+    <main class="workspace" id="main-content" tabindex="-1">
       <header class="page-header">
         <div><div class="eyebrow">OPERASYON / TALEPLER</div><h1>Resepsiyon merkezi<span class="title-dot">.</span></h1><p>Misafir taleplerini inceleyin. Kararların izini tek yerde görün.</p></div>
         <div class="header-actions"><span id="today-label" class="date-label"></span><button id="demo-button" class="button secondary"><span aria-hidden="true">＋</span>Örnek talep ekle</button></div>
